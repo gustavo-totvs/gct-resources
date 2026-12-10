@@ -8,6 +8,16 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ## [Não publicado]
 
+### Modificado
+
+- Referências de MCP atualizadas nas skills `mario`, `gct-sdd`, `gct-tests`, `gct-pr-text` e
+  `advpl-tlpp-performance-analysis`, nos agentes `mario` e no `AGENTS.md`: o servidor
+  `advpl-tlpp-mcp-docs` passa a ser `totvs-protheus-mcp` (`get-jira-issue` é do
+  `totvs-produtos-solucoes-cross-mcp`), `code-search` virou `source-code-search` e
+  `get-code-chunks` virou `get-source-symbol`/`get-source-file`.
+- `gct-tests`: campos do `get-jira-issue` corrigidos para `issue_type` e `comments`.
+- `gct-sdd`: documentados os parâmetros `include_*` do `get-jira-issue` e o download de anexos.
+
 ### Adicionado
 
 - `CHANGELOG.md` na raiz do repositório, para registrar o histórico de mudanças.

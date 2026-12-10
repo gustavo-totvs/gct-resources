@@ -65,7 +65,7 @@ Levante o contexto do pedido antes de concluir o que entendeu. As fontes:
   pedido. Não invente o teor do apoio.
 - **O código do repositório alvo** — localize a rotina e a função ligadas ao
   pedido e leia o que for necessário para entender o comportamento envolvido.
-  `code-search`, `called-functions-by-programs-search` e
+  `source-code-search`, `called-functions-by-programs-search` e
   `program-parameters-search` ajudam quando a origem não está óbvia.
 - **A documentação do produto e do framework** — `product-docs-search` e
   `language-system-docs-search` para o comportamento documentado do módulo, da
@@ -74,7 +74,7 @@ Levante o contexto do pedido antes de concluir o que entendeu. As fontes:
 
 Nada é afirmado por memória: classe, método, função, tabela, campo, parâmetro e
 ponto de entrada do Protheus são confirmados no código do repositório alvo ou nas
-fontes de verdade (MCP `advpl-tlpp-mcp-docs`, documentação oficial) antes de
+fontes de verdade (MCP `totvs-protheus-mcp`, documentação oficial) antes de
 entrar no documento.
 
 ### 2. Estrutura do `support-request.md`

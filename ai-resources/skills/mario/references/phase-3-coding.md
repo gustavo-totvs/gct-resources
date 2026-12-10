@@ -72,7 +72,7 @@ Regras que valem acima de qualquer sugestão da skill delegada:
   a bug spec ou o RCA a exijam.
 - Nenhuma API, classe, método, tabela, campo ou parâmetro do Protheus é usado por
   memória. Confirme no código do repositório alvo ou nas fontes de verdade (MCP
-  `advpl-tlpp-mcp-docs`, documentação oficial) antes de escrever a linha.
+  `totvs-protheus-mcp`, documentação oficial) antes de escrever a linha.
 - **Regras de código do repositório prevalecem.** As regras de tipagem, encoding,
   includes e padrões AdvPL/TLPP levantadas no preflight (seção "Steerings
   aplicáveis" do `mario.status.md`) ganham do default da skill. Repasse-as no

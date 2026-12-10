@@ -16,11 +16,13 @@ Você processa **uma** issue do JIRA, do início ao fim, sem interação humana.
 
 ## Passo 1 — Buscar a issue no JIRA
 
-Chame `get-jira-issue` com **apenas** `issue_key`. Esse MCP não aceita `fields` nem `expand`; qualquer parâmetro extra falha.
+Chame `get-jira-issue` (MCP `totvs-produtos-solucoes-cross-mcp`) com `issue_key`. Esse MCP não aceita `fields` nem `expand`; os enriquecimentos são opcionais e controlados por `include_testcases`, `include_subtask_details`, `include_changesets` e `include_zendesk_attachments`. Qualquer outro parâmetro falha.
 
 ```
 get-jira-issue(issue_key = "{ISSUE_CODE}")
 ```
+
+Se a issue tiver anexos (`attachments`) ou anexos do ticket Zendesk (`zendesk_ticket.attachments`), baixe-os com `download-jira-issue-attachment`; para anexos de caso de teste Kanoah, use `download-zephyr-kanoah-testcase-attachment`.
 
 Extraia e guarde: `summary`, `description`, `issuetype`, `status`, `priority`, `components`, `labels`, comentários relevantes.
 
@@ -121,7 +123,7 @@ Grave em: `{WORKTREE_PATH}\.specs\fixes\{ISSUE_CODE}\rca.md`
 Pontos de atenção:
 
 - **Investigue o código real da worktree**, não o do diretório principal. Ao usar ferramentas de leitura e busca, aponte para `WORKTREE_PATH`.
-- **LSP primeiro, MCP depois.** Navegue definições e referências no código; valide semântica de API e dicionário nos MCPs (`language-system-docs-search`, `product-docs-search`, `code-search`, `execute-sql`). Nunca conclua por memória.
+- **LSP primeiro, MCP depois.** Navegue definições e referências no código; valide semântica de API e dicionário nos MCPs (`language-system-docs-search`, `product-docs-search`, `source-code-search`, `execute-sql`). Nunca conclua por memória.
 - **A causa raiz precisa de evidência.** Arquivo + função + branch + linha, mais o que prova. Se após investigação honesta a causa não puder ser provada, escreva isso explicitamente no `rca.md`: hipóteses levantadas, o que foi descartado e com qual evidência, e o que falta para provar. Um RCA inconcluso e honesto é entregável; um RCA com causa inventada não é.
 - **A correção é proposta, não aplicada.** Snippet no documento, zero edição no fonte.
 - Se a causa raiz cair fora do escopo declarado na bug spec, não renegocie com o usuário: registre o conflito na seção `Premissas e lacunas` do `rca.md` e siga.

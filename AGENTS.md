@@ -68,7 +68,7 @@ impreciso vira erro em código real.
 
 - Não invente classes, métodos, funções, parâmetros, tabelas ou campos do Protheus.
   Quando a skill precisar citar uma API, ela deve instruir a consulta às fontes de
-  verdade (documentação oficial / MCP `advpl-tlpp-mcp-docs`) em vez de fixar
+  verdade (documentação oficial / MCP `totvs-protheus-mcp`) em vez de fixar
   conhecimento presumido no texto.
 - Não documente caminhos, comandos ou arquivos que você não verificou neste
   repositório.

@@ -18,7 +18,7 @@ metadata:
   domain: Protheus
   module: SIGAGCT - Gestão de Contratos
   maintainer: Engenharia Protheus - Gestão de Contratos
-  version: 1.0.0
+  version: 1.0.1
   category: Documentation / Delivery
 ---
 
@@ -139,7 +139,7 @@ Interprete a alteração no contexto do produto, não só do código:
 - Identifique as **funções/métodos alterados** e o que cada mudança provoca em runtime.
 - Identifique **tabelas e campos** envolvidos (`CND_REVISA`, `CN9_NUMERO`) e **parâmetros** (`MV_CNREVMD`).
 - Quando o diff não bastar para explicar a causa raiz, procure artefatos de apoio na branch: `.specs/**`, `others/**/*.md`, RCA, spec ou documento técnico adicionados nos mesmos commits.
-- Valide APIs e comportamento de framework nos MCPs (`language-system-docs-search`, `product-docs-search`, `code-search`) antes de afirmar como algo funciona. Não descreva comportamento de framework por suposição.
+- Valide APIs e comportamento de framework nos MCPs (`language-system-docs-search`, `product-docs-search`, `source-code-search`) antes de afirmar como algo funciona. Não descreva comportamento de framework por suposição.
 
 Distinga os tipos de arquivo para classificar a entrega corretamente:
 

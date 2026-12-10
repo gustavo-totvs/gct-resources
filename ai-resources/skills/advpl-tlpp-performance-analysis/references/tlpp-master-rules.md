@@ -54,7 +54,7 @@ Gradue a consulta ao tipo de tarefa:
 - Geração/refatoração/migração, dúvida sobre assinatura, dicionário ou
   comportamento de API → **consulte o MCP antes de responder**
   (`execute-sql` para estrutura de tabela; `language-system-docs-search` /
-  `product-docs-search` para APIs; `code-search` para exemplos).
+  `product-docs-search` para APIs; `source-code-search` para exemplos).
 - Pergunta conceitual simples ou já coberta pelo código lido → responda direto,
   citando a fonte quando relevante.
 

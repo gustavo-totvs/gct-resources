@@ -16,7 +16,7 @@ metadata:
   domain: Protheus - Gestao de Contratos (GRR)
   maintainer: Squad Gestao de Contratos
   author: guilherme.sordi@totvs.com.br
-  version: '1.0.0'
+  version: '1.0.1'
   category: Spec-Driven Development / Orchestration
   depends-on: advpl-tlpp-sdd, advpl-tlpp-root-cause-analysis
 ---
@@ -113,7 +113,7 @@ Se o tipo da issue for ambíguo (ex.: Task descrevendo um comportamento errado),
 ## Gotchas
 
 - **`.kiro/skills` está no `.gitignore`.** A worktree nasce sem as skills, mas o passo 2 do sub-agente copia a pasta inteira do workspace principal para a worktree (ver `worktree.md`, seção "Copiar skills para a worktree"). Após a cópia, referências de skill usam caminhos da worktree. Se a cópia falhar, o fallback é usar o caminho absoluto do workspace principal (`REPO_ROOT\.kiro\skills\...`).
-- **`get-jira-issue` aceita só `issue_key`.** O `advpl-tlpp-sdd` menciona `fields` e `expand`; esses parâmetros não existem neste MCP. Passar qualquer outro argumento falha.
+- **`get-jira-issue` não aceita `fields` nem `expand`.** O `advpl-tlpp-sdd` os menciona, mas não existem neste MCP. Os únicos parâmetros além de `issue_key` são `include_testcases`, `include_subtask_details`, `include_changesets` e `include_zendesk_attachments`. Qualquer outro argumento falha.
 - **`git worktree add` em paralelo pode colidir** nos locks do `.git` compartilhado. Trate `index.lock`/`packed-refs.lock`/`cannot lock ref` como transitório e aplique o retry descrito em [worktree.md](references/worktree.md).
 - **`.specs/` ainda não existe no repositório.** O primeiro sub-agente a rodar cria a árvore. Como cada um escreve em worktree própria e em subpasta própria, não há conflito de merge.
 - **Worktree órfã trava a próxima execução.** Se um sub-agente falhar antes do passo 7, a pasta e o registro permanecem. O preflight do orquestrador detecta e limpa worktrees órfãs de execuções anteriores.

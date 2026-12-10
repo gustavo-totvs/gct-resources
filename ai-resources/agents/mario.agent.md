@@ -77,7 +77,7 @@ de criar artefato: `advpl-tlpp-sdd`, `advpl-tlpp-root-cause-analysis`,
 `kanoah-advpr-generator`. No fluxo de apoio, nenhuma dessas é bloqueante — ele não
 delega para elas.
 
-O MCP `advpl-tlpp-mcp-docs` não é bloqueante em nenhum fluxo: indisponível, o
+O MCP `totvs-protheus-mcp` não é bloqueante em nenhum fluxo: indisponível, o
 MARIO avisa o impacto na qualidade da análise, pergunta se deve continuar e
 registra a decisão.
 

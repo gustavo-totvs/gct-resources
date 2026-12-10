@@ -23,7 +23,7 @@ metadata:
   domain: Protheus
   maintainer: Engenharia Protheus - Gestão de Contratos / Gestão de Receitas
   author: guilherme.sordi@totvs.com.br
-  version: 1.2.0
+  version: 1.2.1
   category: Maintenance / Spec-Driven Development
   depends-on: advpl-tlpp-sdd, advpl-tlpp-root-cause-analysis, kanoah-advpr-generator, tdn-technical-doc-writer, gct-tests, gct-pr-text
 ---
@@ -97,7 +97,7 @@ no `mario.status.md`.
 
 O item 3 (skills bloqueantes) depende do fluxo selecionado aqui.
 
-### 2. MCP `advpl-tlpp-mcp-docs`
+### 2. MCP `totvs-protheus-mcp`
 
 Faça uma chamada real e barata para provar que o MCP responde — por exemplo
 `language-system-docs-search` com `limit: 1`. Presença de tool na lista não é
@@ -105,7 +105,7 @@ prova; a chamada é.
 
 Se a tool não existir ou a chamada falhar, **não interrompa**. Informe:
 
-> O MCP `advpl-tlpp-mcp-docs` não está respondendo. Sem ele eu perco o acesso à
+> O MCP `totvs-protheus-mcp` não está respondendo. Sem ele eu perco o acesso à
 > documentação oficial, ao dicionário de dados e à busca semântica no código do
 > Protheus, então a análise fica mais fraca e mais dependente de inferência.
 > Quer continuar mesmo assim?
@@ -425,7 +425,7 @@ Duas obrigações que a proibição de compilar não dispensa:
 
 Sobre conteúdo técnico: nenhuma classe, método, função, tabela, campo, parâmetro
 ou ponto de entrada do Protheus é afirmado por memória. Confirme no código do
-repositório alvo ou nas fontes de verdade (MCP `advpl-tlpp-mcp-docs`, documentação
+repositório alvo ou nas fontes de verdade (MCP `totvs-protheus-mcp`, documentação
 oficial) antes de escrever a afirmação em qualquer artefato.
 
 ---

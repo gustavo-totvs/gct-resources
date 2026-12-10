@@ -19,7 +19,7 @@ metadata:
   domain: Protheus
   maintainer: Engenharia Protheus - SIGAFIN
   author: Fabio H. Andrade
-  version: 1.1.0
+  version: 1.1.1
   category: Performance Analysis
 ---
 
@@ -181,7 +181,7 @@ volume, `ms/registro` não existe e a extrapolação para produção é impossí
 ### 1. Localizar os fontes no workspace
 
 **Os fontes estão no workspace. Localize por busca de arquivo — não use o MCP
-`get-code-chunks` para isso.** O MCP é fallback (fonte ausente no workspace ou
+`get-source-symbol`/`get-source-file` para isso.** O MCP é fallback (fonte ausente no workspace ou
 dúvida sobre outra versão), não a primeira opção: o fonte local é o que vai ser
 compilado e pode divergir do indexado.
 

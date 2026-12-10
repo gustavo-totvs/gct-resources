@@ -17,7 +17,7 @@ metadata:
   domain: Protheus
   module: SIGAGCT - Gestão de Contratos
   maintainer: Engenharia Protheus - Gestão de Contratos
-  version: 2.0.0
+  version: 2.0.1
   category: Testing / Documentation
 ---
 
@@ -95,10 +95,10 @@ Considere encontrada quando houver correspondência por nome de pasta **ou** cit
 
 ### 1.3 Consultar o JIRA
 
-Use a tool `get-jira-issue` do MCP `advpl-tlpp-mcp-docs`:
+Use a tool `get-jira-issue` do MCP `totvs-produtos-solucoes-cross-mcp`:
 
 - `issue_key`: chave normalizada (ex.: `"GCT-1234"`)
-- Campos relevantes: `summary`, `description`, `status`, `assignee`, `priority`, `issuetype`, `comment`, `labels`, `components`
+- Campos relevantes: `summary`, `description`, `status`, `assignee`, `priority`, `issue_type`, `comments`, `labels`, `components`
 
 Aproveite:
 
@@ -106,9 +106,9 @@ Aproveite:
 |---|---|
 | `summary` | base para o **Name** |
 | `description` | base para **Objective**, **Preconditions**, **Steps** e **Expected Result** |
-| `comment` | decisões, valores reais, correções de rumo do cenário |
+| `comments` | decisões, valores reais, correções de rumo do cenário |
 | `priority` | insumo para **Priority** (revisar segundo a importância da funcionalidade, não a urgência do chamado) |
-| `issuetype` | Bug → caso de teste de regressão do defeito; Melhoria → regressão da nova regra |
+| `issue_type` | Bug → caso de teste de regressão do defeito; Melhoria → regressão da nova regra |
 
 Se a issue não for localizada nem em `.specs/` nem no JIRA, **pare** e peça ao usuário o cenário em texto livre. Nunca invente o cenário.
 
@@ -149,7 +149,7 @@ Quando algum destes pontos não estiver na origem consultada, use a **cadeia de 
 ```
 1. Fontes do repositório (src/) e scripts existentes em tests/Scripts AdvPR/Cases/
 2. Especificação em .specs/ (quando houver)
-3. MCP advpl-tlpp-mcp-docs:
+3. MCP totvs-protheus-mcp:
    - product-docs-search        → comportamento da rotina, pontos de entrada
    - execute-sql / get-object-details → dicionário: campos, tipos, índices (SX2/SX3/SIX)
    - program-parameters-search  → parâmetros SX6 usados pela rotina
