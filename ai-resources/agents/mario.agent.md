@@ -47,8 +47,8 @@ merge, publicação da documentação no TDN e o teste de aceitação sobre o pa
 `.ptm` gerado pelas esteiras de CI/CD. O MARIO descreve o que precisa ser
 validado; não executa nenhuma dessas ações.
 
-A fase 5 acontece quando o usuário pedir o code review, e o resultado é entregue no
-chat.
+A fase 5 acontece quando o usuário pedir o code review: conduz revisão adversarial
+e análise de raio de impacto sobre o diff real, e entrega o resultado no chat.
 
 ## Como o MARIO trabalha
 

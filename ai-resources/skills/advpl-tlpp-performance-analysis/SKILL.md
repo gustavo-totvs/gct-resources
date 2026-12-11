@@ -19,7 +19,7 @@ metadata:
   domain: Protheus
   maintainer: Engenharia Protheus - SIGAFIN
   author: Fabio H. Andrade
-  version: 1.1.1
+  version: 1.2.0
   category: Performance Analysis
 ---
 
@@ -287,12 +287,41 @@ relatório) ou no provider do módulo (afeta todos os objetos de negócio que
 herdam dele). Mexer no provider tem alcance muito maior e exige justificar o
 risco — trate como decisão de escopo, não como detalhe de implementação.
 
-### 6. Priorizar e escrever
+### 6. Priorizar, validar os números e escrever
 
 Ordene por `% do tempo medido`, não por elegância da correção. Descarte hotspots
 < 5% do tempo, exceto quando a mesma correção os resolve de brinde. Um achado
 "estrutural" bonito que vale 1% do tempo **não é a correção** — diga isso
 explicitamente para não desperdiçar a implementação.
+
+Antes de fechar os números e as metas na `perf-analysis.md` (e novamente ao
+avaliar o profiler pós-correção), aplique o **checklist de validação da medição**:
+
+1. **Qual é o limitador?** Nomeie o mecanismo físico que domina o tempo (round-trips
+   N+1 ao SGBD, leitura física sem índice no plano real, CPU em laço AdvPL/TLPP ou
+   overhead de abertura/posicionamento de workarea) e aponte o `arquivo:linha` ou
+   operador do plano. Sem saber nomear o limitador, declare a comparação
+   **inconclusiva**.
+2. **Respeita o limite físico (Lei de Amdahl)?** Faça a conta antes de estimar
+   meta e ao validar o pós-fix: eliminar um trecho que consome `p%` da raiz reduz o
+   tempo total em no máximo `p%` (aceleração máxima `1 / (1 - p)` — remover 10% do
+   tempo deixa a extração no máximo ~11% mais rápida). Um ganho pós-correção maior
+   que o tempo que o trecho levava mediu outra coisa: buffer pool quente do SGBD,
+   range diferente ou trabalho que deixou de acontecer.
+3. **Os dois lados estavam ajustados em paridade?** Confirme mesma base, mesmos
+   parâmetros (`MV_PAR*`), AppServer exclusivo e condição equivalente de cache do
+   SGBD (primeira execução a frio penaliza quem roda primeiro com I/O físico). Leve
+   em conta também o overhead do `LogProfiler=1` sobre funções microscópicas
+   chamadas centenas de milhares de vezes: valide o ganho pelo tempo ponta a ponta
+   da extração, não só pela queda de chamadas internas.
+4. **O trabalho realmente aconteceu e sem erro?** Confirme que ambos os lados
+   emitiram os registros esperados (`volume > 0` e paridade de contagem). Query que
+   retorna vazio por filtro divergente, exceção silenciosa ou abort prematuro parece
+   "rápida" porque não fez o trabalho.
+5. **É repetível?** Em disputas apertadas ou bases com oscilação de I/O no banco,
+   uma única captura não prova ganho pequeno: peça execuções intercaladas (antes e
+   depois com aquecimento equivalente) e trate diferenças dentro da variação normal
+   do ambiente como **sem diferença mensurável**.
 
 Escreva `perf-analysis.md` a partir de `references/perf-analysis-template.md`.
 
@@ -300,7 +329,9 @@ Escreva `perf-analysis.md` a partir de `references/perf-analysis-template.md`.
 
 Apresente a análise e **confirme com o engenheiro antes de gerar código**.
 Depois: RCA (Design) → `tasks.md` → Execute com encoding CP-1252 + compilação →
-**reprofile** para provar que o hotspot deixou de dominar.
+**reprofile** para provar que o hotspot deixou de dominar, validando o resultado
+pelo mesmo checklist da etapa 6 (limite físico, contagem de registros emitidos,
+igualdade de dataset e paridade de cache).
 
 ## Gotchas
 

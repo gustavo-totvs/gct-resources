@@ -10,6 +10,24 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ### Modificado
 
+- Skill `mario` (1.3.0) e agente `MARIO Agent` (`mario.agent.md` e `mario.json`): a fase 2
+  passa a exigir análise explícita de raio de impacto no `rca.md` (fato central de
+  segurança com grau de certeza estática e checagem de acoplamentos Protheus além de
+  busca textual); a fase 5 ganha protocolo próprio de revisão adversarial e validação de
+  raio de impacto; e o fluxo de apoio passa a aplicar diretrizes de higiene textual
+  contra vícios de IA no parecer técnico e na sugestão de resposta.
+- Skill `advpl-tlpp-performance-analysis` (1.2.0): incorporado checklist de validação
+  empírica de medições (limitador físico nomeado, teto de ganho pela Lei de Amdahl,
+  paridade de aquecimento de cache do SGBD, confirmação de linhas emitidas sem erro e
+  veredito explícito de medição inconclusiva) no pipeline, em `prerequisites.md` e em
+  `perf-analysis-template.md`.
+- Skill `gct-pr-text` (1.2.0): ampliadas as diretrizes de redação técnica e higiene
+  textual contra vícios de IA (voz ativa com sujeito técnico explícito, uma ideia por
+  frase, condição antes do efeito e eliminação de gerúndios finais vazios e vocabulário
+  artificial) no corpo do PR e no bloco de check-in do TFS.
+- Skill `gct-sdd` (1.1.0): adicionada a seção `Trilha de decisões e evidências` ao
+  `rca.md` (e `spec.md`), com auditoria bloqueante dos ponteiros `arquivo:linha` antes
+  do commit e destaque de pontos de atenção para revisão humana no relatório consolidado.
 - Referências de MCP atualizadas nas skills `mario`, `gct-sdd`, `gct-tests`, `gct-pr-text` e
   `advpl-tlpp-performance-analysis`, nos agentes `mario` e no `AGENTS.md`: o servidor
   `advpl-tlpp-mcp-docs` passa a ser `totvs-protheus-mcp` (`get-jira-issue` é do
@@ -20,6 +38,10 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ### Adicionado
 
+- Reference `ai-resources/skills/mario/references/phase-5-code-review.md` na skill
+  `mario`, detalhando o protocolo da fase 5 (enquadramento de intenção, revisão
+  adversarial com filtro de evidência em `arquivo:função:linha` e validação do raio de
+  impacto). `README.md` atualizado com o novo arquivo na árvore de estrutura.
 - `CHANGELOG.md` na raiz do repositório, para registrar o histórico de mudanças.
 - `AGENTS.md` com as instruções de agente deste repositório: escopo (repositório de
   skills, sem código de produto), idioma, estrutura, convenções de autoria de skills,

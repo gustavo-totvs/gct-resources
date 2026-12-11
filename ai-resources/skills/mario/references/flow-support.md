@@ -206,6 +206,24 @@ amigável, com saudação e fechamento amigáveis, sem assinatura pessoal}
 
 O parecer **cita as fontes efetivamente usadas** na análise.
 
+### Higiene de redação (parecer e sugestão de resposta)
+
+Escreva para ser entendido na primeira leitura, eliminando vícios típicos de texto
+gerado por IA:
+
+- **Sem gerúndios finais vazios** que não acrescentam fato (*"garantindo o correto
+  funcionamento"*, *"assegurando maior precisão"*).
+- **Sem vocabulário artificial de IA:** evite *ademais, crucial, fundamental,
+  aprimorar, evidenciar, panorama, ressaltar, vale destacar*. Prefira verbos e
+  palavras simples (*usar* em vez de *utilizar*, *é* em vez de *configura-se como*).
+- **Voz ativa e uma ideia por frase:** diga quem faz o quê (rotina, função,
+  parâmetro ou validação exata). Coloque a condição antes da consequência.
+- **No `Parecer técnico`:** mantenha tom seco, direto e ancorado em fatos do código
+  ou da documentação, sem rodeios nem elogios.
+- **Na `Sugestão de resposta`:** mantenha a naturalidade humana — sem frases de
+  chatbot (*"Espero que isso ajude!"*) e sem repetir o mesmo rótulo em negrito no
+  início de cada parágrafo.
+
 A seção final chama-se exatamente **"Sugestão de resposta"** e traz o corpo da
 mensagem pronto para copiar:
 

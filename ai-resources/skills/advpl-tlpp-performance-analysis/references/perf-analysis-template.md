@@ -41,6 +41,8 @@ correção mínima de resultado idêntico. Diga também o que **não** é o prob
 | Tempo da raiz | | |
 | ms / registro | | |
 | Parâmetros relevantes | | |
+| Condição de ambiente / cache SGBD | <AppServer exclusivo? aquecido / frio?> | <AppServer exclusivo? aquecido / frio?> |
+| Trabalho confirmado (linhas emitidas / erros) | <N linhas, 0 erros> | <N linhas, 0 erros> |
 | Mesmo range? | sim / não — se não, comparar só % relativo |
 
 ## 3. Arquitetura dos dois caminhos
@@ -100,10 +102,10 @@ correção tem de reduzir o número de execuções?>
 
 ## 7. Priorização
 
-| # | Hotspot | % do tempo | Correção candidata | Em escopo? | Resultado idêntico? | Esforço | Risco |
-|---|---|---:|---|---|---|---|---|
-| 1 | | | | | | | |
-| 2 | | | | | | | |
+| # | Hotspot | % do tempo | Teto físico (Amdahl) | Limitador | Correção candidata | Em escopo? | Resultado idêntico? | Esforço | Risco |
+|---|---|---:|---:|---|---|---|---|---|---|
+| 1 | | | | | | | | | |
+| 2 | | | | | | | | | |
 
 **Recomendação:** atacar #<n> — <justificativa em % de tempo, escopo e risco>.
 **Descartados:** <hotspots < 5% e por que corrigi-los não resolve.>
@@ -141,6 +143,7 @@ risco de regressão de valor>
 | Resultado | **idêntico** ao atual | comparação de dataset (AdvPR) |
 
 **Baseline:** <tempo do legado no mesmo volume — ou "em aberto", se não houver>
+**Veredito da validação da medição:** <válida | inconclusiva — declarar inconclusiva se faltar limitador nomeado, paridade de ambiente/cache ou confirmação de linhas emitidas>
 
 ## 10. Limitações e confiança
 

@@ -16,7 +16,7 @@ metadata:
   domain: Protheus - Gestao de Contratos (GRR)
   maintainer: Squad Gestao de Contratos
   author: guilherme.sordi@totvs.com.br
-  version: '1.0.1'
+  version: '1.1.0'
   category: Spec-Driven Development / Orchestration
   depends-on: advpl-tlpp-sdd, advpl-tlpp-root-cause-analysis
 ---
@@ -79,8 +79,8 @@ O protocolo autoritativo está em [issue-agent.md](references/issue-agent.md) �
 | 1 | Buscar a issue via `get-jira-issue` | contexto de negócio; falha aqui aborta antes de criar worktree |
 | 2 | Criar worktree + branch `kiro/{ISSUE}` | ambiente isolado a partir de `origin/master` |
 | 3 | Specify do bug track (`advpl-tlpp-sdd`) | `.specs/fixes/{ISSUE}/bug-spec.md` |
-| 4 | Design do bug track (`advpl-tlpp-root-cause-analysis`) | `.specs/fixes/{ISSUE}/rca.md` |
-| 5 | Validar artefatos e o diff | só `.specs/fixes/{ISSUE}/**` alterado |
+| 4 | Design do bug track (`advpl-tlpp-root-cause-analysis`) | `.specs/fixes/{ISSUE}/rca.md` (com trilha de decisões) |
+| 5 | Validar artefatos, ponteiros de evidência e o diff | só `.specs/fixes/{ISSUE}/**` alterado e `arquivo:linha` reais |
 | 6 | Commit (pt-BR, imperativo) + `push -u` | branch remota `kiro/{ISSUE}` |
 | 7 | Remover a worktree (branch preservada) | repositório principal limpo |
 | 8 | Reportar status estruturado | consumido pelo orquestrador |
@@ -91,7 +91,7 @@ O protocolo autoritativo está em [issue-agent.md](references/issue-agent.md) �
 
 Estas regras existem porque as skills encadeadas foram desenhadas para uso interativo e, sem override explícito, elas param para pedir aprovação ou desviam do objetivo.
 
-1. **Modo autônomo.** Todo gate de aprovação de `advpl-tlpp-sdd` ("aguardar aprovação do usuário", "aprovar antes de investigar") é substituído por: registrar a premissa no próprio documento, na seção `Premissas e lacunas`, e prosseguir. Nenhum sub-agente pergunta nada.
+1. **Modo autônomo com trilha auditável.** Todo gate de aprovação de `advpl-tlpp-sdd` ("aguardar aprovação do usuário", "aprovar antes de investigar") é substituído por: registrar a premissa na seção `Premissas e lacunas` e registrar cada bifurcação, hipótese testada e decisão na seção `Trilha de decisões e evidências` do `rca.md` (ou do `spec.md`, no feature track), apontando sempre evidência concreta (`arquivo:função:linha`, campo do JIRA ou retorno de MCP), nunca prosa vaga. Nenhum sub-agente pergunta nada.
 2. **Sempre bug track completo.** O auto-sizing do `advpl-tlpp-sdd` desceria bugs de causa conhecida para Quick mode e pularia a RCA. Aqui isso é proibido: `bug-spec.md` **e** `rca.md` são sempre produzidos. Quick mode nunca é usado.
 3. **Nunca criar `tasks.md`.** Também não crie `TASK.md`, `SUMMARY.md`, `design.md` nem `.specs/quick/**`. Os únicos arquivos permitidos são `bug-spec.md` e `rca.md` dentro de `.specs/fixes/{ISSUE}/`.
 4. **Fonte é somente leitura.** Nenhum `.prw`, `.prx`, `.prg`, `.tlpp`, `.ch` ou `.aph` pode ser criado ou alterado. A skill de RCA já é read-only por contrato — mantenha assim.

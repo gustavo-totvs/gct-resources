@@ -18,7 +18,7 @@ metadata:
   domain: Protheus
   module: SIGAGCT - Gestão de Contratos
   maintainer: Engenharia Protheus - Gestão de Contratos
-  version: 1.0.1
+  version: 1.2.0
   category: Documentation / Delivery
 ---
 
@@ -230,14 +230,22 @@ Inclua apenas as seções que a alteração justifica. Um PR de correção norma
 | **Testes** | Caso de teste criado ou executado, com identificação (`CN300R_283` / `CT283`), massa utilizada e pontos de verificação. Se não houve teste automatizado, descreva a validação manual. |
 | **Observações** | Limitações, pendências, itens não compilados/não executados, arquivos ainda não commitados, dependências de pacote ou dicionário. Omita a seção se não houver nada relevante. |
 
-### 4.3 Boas práticas de redação
+### 4.3 Boas práticas de redação e higiene textual (anti-IA)
 
-- Comece pelo fato: o que o PR resolve. Sem preâmbulo.
-- Descreva comportamento, não a cronologia do trabalho.
-- Não use emoji.
-- Não invente número de ticket, versão, parâmetro ou nome de campo.
-- Não afirme que algo foi testado, compilado ou validado sem evidência no diff ou na conversa.
-- Frases curtas. Cada item deve acrescentar informação.
+Escreva um resumo executivo que quem revisa consiga entender na primeira leitura, em menos de um minuto:
+
+- **Comece pelo fato:** o que o PR resolve, sem preâmbulo nem abertura genérica.
+- **Descreva comportamento, não a cronologia do trabalho:** importa o que o código faz agora, não a ordem em que você investigou.
+- **Voz ativa e sujeito técnico explícito:** diga qual função, método, classe ou validação executa a ação (`CNA300RvMd passa a validar nRecCndAnt > 0`, nunca *"Foi realizado um ajuste para que seja validado..."*).
+- **Uma ideia por frase e condição antes do efeito:** divida períodos que carregam dois pensamentos; coloque o cenário ou parâmetro antes da consequência (*"Quando `MV_CNREVMD` está desabilitado, a rotina..."*).
+- **Um único nome por coisa:** use sempre o identificador real do símbolo, campo ou parâmetro e repita o mesmo termo; não troque por sinônimos nem retome frases inteiras com *"isso"* ou *"o que"* de forma vaga.
+- **Palavra curta e direta:** prefira *usar* a *utilizar*, *para* a *a fim de*, *excluir* a *realizar a exclusão*, *é* a *configura-se como*.
+- **Elimine cacoetes típicos de IA (`unslop`):**
+  - **Zero orações finais no gerúndio que não acrescentam fato** (*"garantindo a integridade"*, *"assegurando o correto funcionamento"*, *"evitando inconsistências"*).
+  - **Zero vocabulário artificial:** corte *ademais, crucial, fundamental, aprimorar, evidenciar, panorama, ressaltar, vale destacar*.
+  - **Zero retórica vazia:** nada de *"não apenas X, mas Y"*, nada de rótulo em negrito que apenas repete o início da frase e nada de parágrafo conclusivo genérico.
+- **Sem emoji** e sem frases de chatbot.
+- **Rigor factual:** não invente número de ticket, versão, parâmetro ou nome de campo, e não afirme que algo foi testado, compilado ou validado sem evidência no diff ou na conversa.
 
 ---
 
@@ -251,7 +259,7 @@ Inclua apenas as seções que a alteração justifica. Um PR de correção norma
 
 Dentro dela, um **bloco de código** contendo, nesta ordem:
 
-1. Resumo curto do que foi alterado — 1 a 3 frases, em **texto puro**.
+1. Resumo curto do que foi alterado — 1 a 3 frases diretas em voz ativa (seguindo a higiene textual da seção 4.3, sem gerúndios vazios nem chavões de IA), em **texto puro**.
 2. Linha em branco.
 3. A linha do ID da task.
 
@@ -295,6 +303,7 @@ Nada além disso. Sem repetir o conteúdo do PR em prosa fora do bloco.
 - [ ] O diff de cada arquivo de código foi efetivamente lido.
 - [ ] Arquivos de `others/**` não foram apresentados como entrega de produto.
 - [ ] Título no imperativo, com a rotina e até ~72 caracteres.
+- [ ] Texto enxuto em voz ativa, revisado contra cacoetes de IA (sem gerúndios finais vazios, sem vocabulário artificial e sem pronomes vagos).
 - [ ] Nenhuma afirmação de teste, compilação ou validação sem evidência.
 - [ ] A seção `TEXTO PARA CHECK-IN NO TFS` está presente, em bloco de código, sem crase e sem markdown.
 - [ ] O ID da task está no formato `{sub-tarefa}\{issue principal}`, com `Não identificado` no que não foi resolvido.

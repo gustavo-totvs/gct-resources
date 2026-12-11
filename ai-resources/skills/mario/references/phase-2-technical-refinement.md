@@ -73,15 +73,29 @@ Bug spec: .specs/mario/{ISSUE}/bug-spec.md
 Grave o RCA em .specs/mario/{ISSUE}/rca.md.
 NÃO use docs/rca/RCA-<rotina>-<data>.md.
 
-O RCA prova a causa e propõe a correção mínima, sem aplicá-la: nenhum fonte é
-alterado nesta fase.
+O RCA prova a causa, avalia o raio de impacto e propõe a correção mínima, sem
+aplicá-la: nenhum fonte é alterado nesta fase.
+
+Inclua obrigatoriamente no RCA uma análise de raio de impacto da correção proposta:
+1. O único fato (ou dois fatos) que torna a mudança segura para os demais fluxos,
+   declarando o grau de certeza alcançado no código (apontado em arquivo:linha vs.
+   caminho de falha percorrido passo a passo até provar que não ocorre).
+2. Verificação explícita do que uma busca textual simples não mostra no Protheus:
+   preservação de workarea (GetArea/RestArea e alias ativo), escopo transacional
+   (Begin Transaction / RecLock), execução sem interface (IsBlind / MsExecAuto /
+   Schedule / REST), Pontos de Entrada (ExecBlock), eventos MVC, gatilhos (SX7) e
+   chamadas dinâmicas (& / FindFunction), separando riscos confirmados do que foi
+   verificado e descartado.
 
 Não abra gate ao final do Design. O gate é do MARIO, ao fim da fase 2.
 ```
 
 O RCA precisa apontar fonte, função e linha, com as evidências que sustentam a
-causa. Causa raiz descrita como sintoma ("o campo vem vazio") não fecha a fase:
-peça o encadeamento até a origem.
+causa e o raio de impacto da correção proposta. Causa raiz descrita como sintoma
+("o campo vem vazio") ou análise de impacto sem `arquivo:linha` real ("não afeta
+outros fluxos") não fecham a fase: exija o encadeamento até a origem e a prova
+estática do fato central de segurança (marcando explicitamente o que depender de
+validação em runtime na fase 4).
 
 ### Quick mode é proibido
 
@@ -211,7 +225,7 @@ Atualize o `mario.status.md` e apresente no gate:
 
 - caminhos de `bug-spec.md`, `rca.md`, `test-case.md` e do Kanoah;
 - a causa raiz em uma linha, com fonte e função;
-- a correção mínima proposta pelo RCA, ainda não aplicada;
+- a correção mínima proposta pelo RCA, ainda não aplicada, e o fato central que garante a segurança do seu raio de impacto;
 - o cenário de regressão em uma linha;
 - premissas registradas nos documentos, que a fase 3 vai assumir;
 - pendências e aviso de modo degradado, se houver.

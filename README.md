@@ -34,7 +34,8 @@ ai-resources/
     │       ├── flow-support.md
     │       ├── phase-1-business-refinement.md
     │       ├── phase-2-technical-refinement.md
-    │       └── phase-3-coding.md
+    │       ├── phase-3-coding.md
+    │       └── phase-5-code-review.md
     ├── gct-sdd/
     │   ├── SKILL.md
     │   └── references/

@@ -42,9 +42,17 @@ parâmetros e o mesmo range**. Se não for possível (o legado não aguenta o ra
 ou vice-versa), capture o que der e registre os volumes: a comparação passa a ser
 por **percentual relativo**, nunca por segundos absolutos.
 
-**Registre o volume de cada captura** (nº de títulos/registros processados). Sem
-isso não existe `ms/registro` e não há como extrapolar para produção. Se o
-relatório não informa a contagem, obtenha por `execute-sql` com os mesmos filtros.
+**Registre o volume de cada captura** (nº de títulos/registros efetivamente
+processados e emitidos). Sem isso não existe `ms/registro`, não há como extrapolar
+para produção e não se prova que o trabalho realmente aconteceu (um filtro errado
+que retorna zero linhas gera um profiler enganosamente rápido). Se o relatório não
+informa a contagem, obtenha por `execute-sql` com os mesmos filtros.
+
+**Paridade de aquecimento (cache frio x quente).** A primeira execução após subir o
+banco ou ler uma tabela grande paga I/O físico de disco; a segunda lê do buffer
+pool do SGBD. Para não comparar cache frio de um lado com cache quente do outro,
+rode uma execução de aquecimento antes de capturar os dois profilers (ou registre
+explicitamente se a captura foi feita a frio).
 
 Caso específico de Smart View/TReports: quando a extração roda via serviço REST,
 o profiler por INI mistura todas as requisições da working thread. Nesse caso use
@@ -84,4 +92,8 @@ da query e os parâmetros usados.
 **Profiler pós-correção.** Na fase Execute, repita a captura do Smart View com a
 correção aplicada e rode o script em modo `-Compare`. É a prova objetiva de que o
 hotspot deixou de dominar — e o que fecha o critério de aceite de performance.
-Mesmo volume nas duas capturas: assim o `Delta` em segundos passa a ser válido.
+Mesmo volume, mesmos parâmetros e mesma condição de aquecimento do SGBD nas duas
+capturas: assim o `Delta` em segundos passa a ser válido e pode ser confrontado com
+o teto físico (o tempo economizado não pode exceder o tempo que o hotspot consumia,
+salvo mudança comprovada de plano/I/O). Confirme também que a contagem de registros
+emitidos permaneceu idêntica e sem erros.
