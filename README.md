@@ -13,6 +13,8 @@ Contém skills do Kiro utilizadas no dia a dia dos times para automação de doc
 | [gct-tests](ai-resources/skills/gct-tests/SKILL.md) | Cria caso de teste de regressão (Kanoah / Adaptavist) e script AdvPR a partir de uma issue do módulo Gestão de Contratos (SIGAGCT). |
 | [gct-pr-text](ai-resources/skills/gct-pr-text/SKILL.md) | Redige o texto do Pull Request a partir das alterações da branch atual em relação à master, incluindo o resumo para check-in no TFS. |
 | [advpl-tlpp-performance-analysis](ai-resources/skills/advpl-tlpp-performance-analysis/SKILL.md) | Análise comparativa de performance entre relatório legado (AdvPL/TLPP) e Smart View / TReports, a partir de LogProfiler e do plano de execução da query do objeto de negócio. |
+| [advpl-tlpp-how-why](ai-resources/skills/advpl-tlpp-how-why/SKILL.md) | Investigação somente leitura de código AdvPL/TLPP: explica o fluxo em runtime e camadas (modo COMO), resgata a motivação histórica em Git, JIRA/changesets e TDN separando fato citado de inferência (modo POR QUÊ), ou combina os dois de forma progressiva. |
+| [advpl-tlpp-blast-radius](ai-resources/skills/advpl-tlpp-blast-radius/SKILL.md) | Análise avulsa de raio de impacto e revisão adversarial em AdvPL/TLPP (sobre diff existente ou antes de alterar função/provider), mapeando acoplamentos invisíveis ao `grep` no Protheus e provando no código o fato central de segurança. |
 
 ## Agentes
 
@@ -51,17 +53,27 @@ ai-resources/
     │       └── test-case-template.md
     ├── gct-pr-text/
     │   └── SKILL.md
-    └── advpl-tlpp-performance-analysis/
+    ├── advpl-tlpp-performance-analysis/
+    │   ├── SKILL.md
+    │   ├── references/
+    │   │   ├── execution-plan-analysis.md
+    │   │   ├── legacy-vs-smartview.md
+    │   │   ├── perf-analysis-template.md
+    │   │   ├── prerequisites.md
+    │   │   ├── profiler-analysis.md
+    │   │   └── tlpp-master-rules.md
+    │   └── scripts/
+    │       └── Parse-FwLogProfiler.ps1
+    ├── advpl-tlpp-how-why/
+    │   ├── SKILL.md
+    │   └── references/
+    │       ├── historical-archaeology.md
+    │       └── runtime-exploration.md
+    └── advpl-tlpp-blast-radius/
         ├── SKILL.md
-        ├── references/
-        │   ├── execution-plan-analysis.md
-        │   ├── legacy-vs-smartview.md
-        │   ├── perf-analysis-template.md
-        │   ├── prerequisites.md
-        │   ├── profiler-analysis.md
-        │   └── tlpp-master-rules.md
-        └── scripts/
-            └── Parse-FwLogProfiler.ps1
+        └── references/
+            ├── adversarial-review.md
+            └── protheus-hidden-couplings.md
 ```
 
 O agente MARIO Agent não é sincronizado pela extensão Dex (ela cobre apenas a
@@ -97,6 +109,16 @@ Após a instalação, acione via chat do Kiro:
 - `"responder o apoio da DTEXPRO-6900"` — fluxo de apoio
 - `"rodar gct-sdd DTEXPRO-6805, DTEXPRO-6866"`
 - `"criar caso de teste da issue GCT-1234"`
+- `"como funciona a rotina CNTA300?"` / `"por que existe esse if na CNA300RvMd?"`
+- `"qual o raio de impacto de alterar a CNA300RvMd?"` / `"interrogar essa branch"`
+
+## Validação do repositório
+
+Ao criar ou editar skills, agentes ou documentação neste repositório, valide a consistência estrutural (frontmatters, links, paridade `.agent.md`/`.json`, `README.md` e `CHANGELOG.md`):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Validate-Repository.ps1
+```
 
 ## Licença
 

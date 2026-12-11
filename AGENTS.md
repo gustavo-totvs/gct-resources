@@ -1,17 +1,13 @@
 # GCT Resources — Instruções para agentes
 
-Este repositório **não contém código de produto**. Ele é o repositório de recursos
-compartilhados dos squads **Gestão de Contratos** e **Gestão de Receitas**
-(Engenharia Protheus — TOTVS), e o que se versiona aqui são **skills de agente**
-(arquivos markdown) consumidas pelo Kiro, além de scripts de apoio e documentação.
+Este repositório **não contém código de produto**: versiona **skills e agentes**
+(Markdown/JSON) consumidos pelo Kiro nos squads **Gestão de Contratos** e **Gestão
+de Receitas** (Engenharia Protheus — TOTVS), além de scripts de apoio e documentação.
+Nenhuma tarefa aqui compila, executa ou publica software Protheus.
 
-Consequência prática: nenhuma tarefa neste repositório compila, executa ou publica
-software Protheus. As regras abaixo tratam de **autoria de skills e documentação**.
-
-> Regras de desenvolvimento AdvPL/TLPP (dicionário de dados, MVC, SmartX, SonarQube,
-> compilação) pertencem aos repositórios de módulo, não a este arquivo. Quando uma
-> skill daqui gerar código AdvPL/TLPP, ela própria deve carregar as convenções
-> necessárias no seu `SKILL.md` ou em `references/`.
+> Convenções de código AdvPL/TLPP (dicionário, MVC, Smart View, SonarQube,
+> compilação) pertencem aos repositórios de módulo. Quando uma skill gerar código
+> AdvPL/TLPP, carregue essas convenções no próprio `SKILL.md` ou em `references/`.
 
 ## Idioma
 
@@ -32,6 +28,8 @@ ai-resources/
     ├── <nome>.agent.md   # frontmatter YAML + corpo em Markdown
     └── <nome>.json       # formato JSON equivalente do agente
 docs/                 # diagramas e material de apoio
+scripts/
+└── Validate-Repository.ps1  # lint determinístico e sincronizador de agentes
 .specs/dex/           # uso exclusivo das skills dex-spec-manage / dex-spec-plan
 .dex/sync.json        # fontes de skills sincronizadas pela extensão Dex
 ```
@@ -93,7 +91,7 @@ Atualize quando:
 
 Documente apenas o que existe de fato. **Nunca invente** comandos, requisitos ou
 funcionalidades: leia os arquivos afetados (por exemplo, a `description` no
-frontmatter de cada `skills/*/SKILL.md`) e descreva o comportamento real.
+frontmatter de cada `ai-resources/skills/*/SKILL.md`) e descreva o comportamento real.
 
 ### `CHANGELOG.md`
 
@@ -107,6 +105,32 @@ usadas somente quando aplicáveis.
   dia (`YYYY-MM-DD`).
 - Não reescreva o histórico existente sem solicitação; aplique o formato acima às
   entradas novas e às editadas no trabalho atual.
+
+## Validação automatizada (obrigatório ao concluir alterações)
+
+Antes de encerrar qualquer tarefa neste repositório, execute o validador:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Validate-Repository.ps1
+```
+
+Ao editar `ai-resources/agents/<nome>.agent.md`, regenere o `.json` equivalente a
+partir dele (fonte única de verdade) em vez de editar o JSON à mão:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Validate-Repository.ps1 -SyncAgents
+```
+
+| Regra | Mecanismo que impõe (`Validate-Repository.ps1`) |
+| --- | --- |
+| Pasta da skill em `kebab-case` = `name` do frontmatter | `SKILL-KEBAB`, `SKILL-FM-NAME` |
+| Frontmatter obrigatório (`description` com `Use quando...`, `license`, `metadata` SemVer) | `SKILL-FM*`, `SKILL-TRIGGER`, `SKILL-SEMVER` |
+| Nenhum arquivo órfão em `references/` ou `scripts/` da skill | `SKILL-ORPHAN` |
+| Paridade exata `<nome>.agent.md` ↔ `<nome>.json` e ausência de `allowedTools` no Kiro | `AGENT-SYNC`, `AGENT-PAIR`, `KIRO-ALLOWED-TOOLS` |
+| Links Markdown relativos íntegros e sem caminhos pré-`ai-resources/` | `BROKEN-LINK`, `STALE-PATH` |
+| Bloqueio de servidores e tools MCP depreciados (substituídos pelo `totvs-protheus-mcp`) | `LEGACY-MCP`, `LEGACY-TOOL` |
+| `README.md` sincronizado (tabela `## Skills` e árvore `## Estrutura`) | `README-SKILL-TABLE`, `README-GHOST-SKILL`, `README-TREE*` |
+| `CHANGELOG.md` no padrão Keep a Changelog com datas mensais `YYYY-MM` | `CHANGELOG-UNRELEASED`, `CHANGELOG-DATE`, `CHANGELOG-CATEGORY` |
 
 ## Git e segurança
 
