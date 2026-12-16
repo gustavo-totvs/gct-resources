@@ -42,6 +42,13 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ### Adicionado
 
+- Skill `gct-qa-test-guide` (1.0.0) — recomenda roteiros práticos de testes para o
+  Q.A. (desenvolvimento, validação e TAA) a partir da análise do MARIO
+  (`.specs/mario/{ISSUE}/` ou JIRA + diff), consultando o SQL Server local (somente
+  leitura) para identificar massa de dados reaproveitável e detalhando itens
+  essenciais, variações de borda, raio de impacto, caminho completo no menu
+  (`.xnu`/TDN), preenchimento de campos e resultado esperado, com template em
+  `references/qa-guide-template.md`. `README.md` atualizado.
 - Script `scripts/Validate-Repository.ps1` — validador determinístico do repositório e
   sincronizador de agentes (`-SyncAgents`), impondo mecanicamente frontmatters e SemVer
   das skills, gatilhos `Use quando...`, ausência de arquivos órfãos em `references/` e

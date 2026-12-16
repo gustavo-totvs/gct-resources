@@ -15,6 +15,7 @@ Contém skills do Kiro utilizadas no dia a dia dos times para automação de doc
 | [advpl-tlpp-performance-analysis](ai-resources/skills/advpl-tlpp-performance-analysis/SKILL.md) | Análise comparativa de performance entre relatório legado (AdvPL/TLPP) e Smart View / TReports, a partir de LogProfiler e do plano de execução da query do objeto de negócio. |
 | [advpl-tlpp-how-why](ai-resources/skills/advpl-tlpp-how-why/SKILL.md) | Investigação somente leitura de código AdvPL/TLPP: explica o fluxo em runtime e camadas (modo COMO), resgata a motivação histórica em Git, JIRA/changesets e TDN separando fato citado de inferência (modo POR QUÊ), ou combina os dois de forma progressiva. |
 | [advpl-tlpp-blast-radius](ai-resources/skills/advpl-tlpp-blast-radius/SKILL.md) | Análise avulsa de raio de impacto e revisão adversarial em AdvPL/TLPP (sobre diff existente ou antes de alterar função/provider), mapeando acoplamentos invisíveis ao `grep` no Protheus e provando no código o fato central de segurança. |
+| [gct-qa-test-guide](ai-resources/skills/gct-qa-test-guide/SKILL.md) | Recomenda roteiros práticos de testes para o Q.A. (desenvolvimento, validação e TAA) a partir da análise do MARIO em `.specs/mario/{ISSUE}/` (ou JIRA + diff), consultando o SQL Server local para reaproveitar massa de dados e detalhando caminho no menu (`.xnu`/TDN), pré-requisitos (`SX6`/`SX1`), preenchimento dos campos e resultado esperado verificável. |
 
 ## Agentes
 
@@ -69,11 +70,15 @@ ai-resources/
     │   └── references/
     │       ├── historical-archaeology.md
     │       └── runtime-exploration.md
-    └── advpl-tlpp-blast-radius/
+    ├── advpl-tlpp-blast-radius/
+    │   ├── SKILL.md
+    │   └── references/
+    │       ├── adversarial-review.md
+    │       └── protheus-hidden-couplings.md
+    └── gct-qa-test-guide/
         ├── SKILL.md
         └── references/
-            ├── adversarial-review.md
-            └── protheus-hidden-couplings.md
+            └── qa-guide-template.md
 ```
 
 O agente MARIO Agent não é sincronizado pela extensão Dex (ela cobre apenas a
@@ -111,6 +116,7 @@ Após a instalação, acione via chat do Kiro:
 - `"criar caso de teste da issue GCT-1234"`
 - `"como funciona a rotina CNTA300?"` / `"por que existe esse if na CNA300RvMd?"`
 - `"qual o raio de impacto de alterar a CNA300RvMd?"` / `"interrogar essa branch"`
+- `"recomendar testes para o QA da DTEXPRO-6805"` / `"roteiro de teste para o QA na issue GCT-1234"`
 
 ## Validação do repositório
 
