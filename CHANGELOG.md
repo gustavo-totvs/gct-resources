@@ -44,6 +44,9 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ### Adicionado
 
+- Skill `gct-pr-review-guide` (1.0.0) — gera guia estruturado de leitura de diff para
+  acelerar o Code Review de PRs Protheus, separando lógica core de testes e mudanças
+  mecânicas. `README.md` e `docs/fluxo-processo-gct.excalidraw` atualizados.
 - Skill `gct-qa-test-guide` (1.0.0) — recomenda roteiros práticos de testes para o
   Q.A. (desenvolvimento, validação e T.A.) a partir da análise do MARIO
   (`.specs/mario/{ISSUE}/` ou JIRA + diff), consultando o SQL Server local (somente
