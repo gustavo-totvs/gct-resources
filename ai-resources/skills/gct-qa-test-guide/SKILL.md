@@ -2,11 +2,11 @@
 name: gct-qa-test-guide
 description: >-
   Recomenda roteiros práticos de testes para o Q.A. (etapa de desenvolvimento,
-  validação e TAA — Teste de Aceitação) a partir da análise produzida pelo MARIO
+  validação e T.A. — Teste de Aceitação) a partir da análise produzida pelo MARIO
   em `.specs/mario/{ISSUE}/` (ou do JIRA + diff da branch), priorizando os itens
   essenciais da correção, variações de borda da causa raiz e pontos de raio de
   impacto. Consulta o banco de dados SQL Server local (somente leitura) para
-  identificar registros e massa de dados reaproveitável no TAA, e gera passo a
+  identificar registros e massa de dados reaproveitável no T.A., e gera passo a
   passo operacional no TOTVS Protheus com caminho completo no menu (confirmado
   via arquivos `.xnu` ou MCP `totvs-protheus-mcp`), pré-requisitos (`SX6`,
   cadastros e `SX1`), forma de preenchimento dos campos das rotinas (aba,
@@ -15,7 +15,7 @@ description: >-
   compila e nunca commita. Use quando o usuário disser: recomendar testes para
   o QA, roteiro de teste para QA, guia de testes do mario, como testar essa
   issue no protheus, passo a passo para o QA testar, checklist de testes do QA,
-  o que o QA precisa testar, massa de dados para TAA, gct-qa-test-guide.
+  o que o QA precisa testar, massa de dados para T.A., gct-qa-test-guide.
 license: MIT
 metadata:
   domain: Protheus
@@ -56,7 +56,7 @@ executável no SmartClient/Protheus**, garantindo que o Q.A. (ou o Dev na Fase 4
 ## Fluxo de execução
 
 ```
-1. COLETAR ANÁLISE  →  2. SELECIONAR ITENS  →  3. CONFIRMAR MENU/CAMPOS  →  4. MASSA SQL (TAA)  →  5. ENTREGAR ROTEIRO
+1. COLETAR ANÁLISE  →  2. SELECIONAR ITENS  →  3. CONFIRMAR MENU/CAMPOS  →  4. MASSA SQL (T.A.) →  5. ENTREGAR ROTEIRO
    .specs/mario/          essenciais + borda       .xnu + fonte + MCP         SELECT local        template operacional
    (ou JIRA + diff)       + raio de impacto        (sem suposição)            reaproveitável      (menu + campos + massa)
 ```
@@ -118,9 +118,9 @@ preenche** a rotina:
      nome exato do parâmetro ou grupo de perguntas e qual valor configurar antes
      de iniciar o teste.
 
-### Passo 4 — Consultar massa de dados no SQL Server local (para TAA)
+### Passo 4 — Consultar massa de dados no SQL Server local (para T.A.)
 
-Para acelerar a execução na etapa de **TAA (Teste de Aceitação)**, verifique se
+Para acelerar a execução na etapa de **T.A. (Teste de Aceitação)**, verifique se
 já existem registros na base SQL Server local que possam ser reaproveitados pelo
 Q.A. em vez de cadastrar tudo do zero:
 

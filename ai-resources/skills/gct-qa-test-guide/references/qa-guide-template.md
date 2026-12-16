@@ -25,7 +25,7 @@ preencher.
 
 ---
 
-## Massa de dados reaproveitável (SQL Server local — TAA)
+## Massa de dados reaproveitável (SQL Server local — T.A.)
 
 > Registros ativos (`D_E_L_E_T_ = ' '`) identificados na base SQL Server local
 > que já atendem às pré-condições dos cenários abaixo. *(Se a base local não
@@ -96,7 +96,7 @@ ou ponto de raio de impacto levantado pelo MARIO.]
   `totvs-protheus-mcp` para a tabela alvo (`SX3`: nome do campo, título `X3_TITULO`,
   opções `X3_CBOX`) e confirme no fonte da rotina se há validação específica,
   `When` ou obrigatoriedade condicional.
-- **Massa de dados (SQL Server local — TAA):** consulte apenas com
+- **Massa de dados (SQL Server local — T.A.):** consulte apenas com
   `SELECT TOP N` filtrando `D_E_L_E_T_ = ' '` sobre o nome físico confirmado da
   tabela (`{ALIAS}{EMPRESA}0`). Nunca execute escrita no banco e nunca exponha
   dados sensíveis desnecessários.
