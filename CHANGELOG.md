@@ -44,6 +44,10 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ### Adicionado
 
+- Skill `advpl-tlpp-thermos` (1.0.0) — auditoria dupla sobre diffs AdvPL/TLPP combinando
+  corretude/segurança operacional Protheus e revisão severa de manutenibilidade contra
+  crescimento espaguete em fontes legados (`references/maintainability-rubric.md`).
+  `README.md` e `docs/fluxo-processo-gct.excalidraw` atualizados.
 - Skill `gct-qa-test-guide` (1.0.0) — recomenda roteiros práticos de testes para o
   Q.A. (desenvolvimento, validação e T.A.) a partir da análise do MARIO
   (`.specs/mario/{ISSUE}/` ou JIRA + diff), consultando o SQL Server local (somente
