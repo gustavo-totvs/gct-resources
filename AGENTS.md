@@ -75,9 +75,10 @@ impreciso vira erro em código real.
 
 ## Manutenção da documentação (obrigatório)
 
-A raiz mantém três arquivos: `AGENTS.md`, `README.md` e `CHANGELOG.md`. Toda
-mudança que afete o que o repositório oferece ou como ele é usado exige a
-atualização do arquivo correspondente **na mesma tarefa**.
+A raiz mantém três arquivos: `AGENTS.md`, `README.md` e `CHANGELOG.md`, além do
+diagrama de fluxo em `docs/fluxo-processo-gct.excalidraw`. Toda mudança que
+afete o que o repositório oferece, seu fluxo de trabalho ou como ele é usado
+exige a atualização dos arquivos correspondentes **na mesma tarefa**.
 
 ### `README.md`
 
@@ -92,6 +93,14 @@ Atualize quando:
 Documente apenas o que existe de fato. **Nunca invente** comandos, requisitos ou
 funcionalidades: leia os arquivos afetados (por exemplo, a `description` no
 frontmatter de cada `ai-resources/skills/*/SKILL.md`) e descreva o comportamento real.
+
+### `docs/fluxo-processo-gct.excalidraw`
+
+Em **toda modificação feita no projeto** (adição, alteração ou remoção de skills,
+agentes, fases, integrações MCP ou fluxo do processo), atualize o diagrama
+`docs/fluxo-processo-gct.excalidraw` **na mesma tarefa** para mantê-lo alinhado
+ao processo real do repositório, preservando o layout limpo (sem sobreposição de
+elementos nem estouro de texto).
 
 ### `CHANGELOG.md`
 

@@ -11,8 +11,10 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 ### Modificado
 
 - `AGENTS.md`: enxugada prosa redundante de raiz, corrigido o caminho legado
-  `skills/*/SKILL.md` para `ai-resources/skills/*/SKILL.md` e adicionada a seção de
-  validação automatizada com a tabela de regras impostas por `Validate-Repository.ps1`.
+  `skills/*/SKILL.md` para `ai-resources/skills/*/SKILL.md`, adicionada a seção de
+  validação automatizada com a tabela de regras impostas por `Validate-Repository.ps1`
+  e incluída a obrigatoriedade de atualizar `docs/fluxo-processo-gct.excalidraw` em
+  toda modificação do projeto.
 - `README.md`: adicionada seção `Validação do repositório` com o comando do validador.
 - Skill `mario` (1.3.0) e agente `MARIO Agent` (`mario.agent.md` e `mario.json`): a fase 2
   passa a exigir análise explícita de raio de impacto no `rca.md` (fato central de
