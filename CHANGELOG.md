@@ -44,6 +44,10 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ### Adicionado
 
+- Skill `advpl-tlpp-fix-merge-conflicts` (1.0.0) — resolve conflitos de merge/rebase em
+  repositórios Protheus (AdvPL/TLPP, scripts AdvPR e Kanoah), tratando declarações
+  `Local`, simetria `GetArea`/`RestArea`, renumeração de CTs colidentes e encoding
+  CP-1252. `README.md` e `docs/fluxo-processo-gct.excalidraw` atualizados.
 - Skill `gct-qa-test-guide` (1.0.0) — recomenda roteiros práticos de testes para o
   Q.A. (desenvolvimento, validação e T.A.) a partir da análise do MARIO
   (`.specs/mario/{ISSUE}/` ou JIRA + diff), consultando o SQL Server local (somente
