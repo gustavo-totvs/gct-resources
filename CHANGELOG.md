@@ -44,6 +44,11 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ### Adicionado
 
+- Skill `protheus-business-explainer` (1.0.0) — explica em linguagem simples e com
+  exemplo prático a motivação funcional, contábil e fiscal de fluxos e regras de negócio
+  do Protheus, embasada em TDN (`product-docs-search`), legislação
+  (`legislation-docs-search`), dicionário e código (`references/business-explanation-template.md`).
+  `README.md` e `docs/fluxo-processo-gct.excalidraw` atualizados.
 - Skill `gct-qa-test-guide` (1.0.0) — recomenda roteiros práticos de testes para o
   Q.A. (desenvolvimento, validação e T.A.) a partir da análise do MARIO
   (`.specs/mario/{ISSUE}/` ou JIRA + diff), consultando o SQL Server local (somente
