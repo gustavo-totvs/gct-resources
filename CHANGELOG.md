@@ -44,6 +44,10 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ### Adicionado
 
+- Skill `gct-reflect-correct` (1.0.0) — extrai aprendizados duráveis de sessões e erros
+  recorrentes e os converte em prevenções estruturais (validador/scripts, templates,
+  steerings `.kiro/steering/` ou ajustes cirúrgicos em skills) após aprovação humana.
+  `README.md` e `docs/fluxo-processo-gct.excalidraw` atualizados.
 - Skill `gct-qa-test-guide` (1.0.0) — recomenda roteiros práticos de testes para o
   Q.A. (desenvolvimento, validação e T.A.) a partir da análise do MARIO
   (`.specs/mario/{ISSUE}/` ou JIRA + diff), consultando o SQL Server local (somente
