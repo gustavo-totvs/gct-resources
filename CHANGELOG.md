@@ -44,6 +44,10 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ### Adicionado
 
+- Skill `advpl-tlpp-architect` (1.0.0) — desenho arquitetural pré-código para evoluções
+  em AdvPL/TLPP (MVC, REST, Smart View e classes TLPP), com simplificação prévia de
+  requisitos e comparação de alternativas (`references/design-sketch-template.md`).
+  `README.md` e `docs/fluxo-processo-gct.excalidraw` atualizados.
 - Skill `gct-qa-test-guide` (1.0.0) — recomenda roteiros práticos de testes para o
   Q.A. (desenvolvimento, validação e T.A.) a partir da análise do MARIO
   (`.specs/mario/{ISSUE}/` ou JIRA + diff), consultando o SQL Server local (somente
