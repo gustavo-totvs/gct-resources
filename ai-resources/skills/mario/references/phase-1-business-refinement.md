@@ -50,7 +50,7 @@ houve tentativa de correção. Ambos mudam a leitura do comportamento atual.
 Localize a rotina e a função que produzem o comportamento atual. Leia a função
 inteira — não conclua a partir de nome de variável, comentário ou resumo.
 
-Complementos úteis, quando a origem não está óbvia: `code-search` para busca
+Complementos úteis, quando a origem não está óbvia: `source-code-search` para busca
 semântica no código do Protheus, `called-functions-by-programs-search` para a
 árvore de chamadas do programa e `program-parameters-search` para os parâmetros
 que a rotina consome.

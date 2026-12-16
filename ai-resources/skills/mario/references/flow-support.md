@@ -65,7 +65,7 @@ Levante o contexto do pedido antes de concluir o que entendeu. As fontes:
   pedido. Não invente o teor do apoio.
 - **O código do repositório alvo** — localize a rotina e a função ligadas ao
   pedido e leia o que for necessário para entender o comportamento envolvido.
-  `code-search`, `called-functions-by-programs-search` e
+  `source-code-search`, `called-functions-by-programs-search` e
   `program-parameters-search` ajudam quando a origem não está óbvia.
 - **A documentação do produto e do framework** — `product-docs-search` e
   `language-system-docs-search` para o comportamento documentado do módulo, da
@@ -74,7 +74,7 @@ Levante o contexto do pedido antes de concluir o que entendeu. As fontes:
 
 Nada é afirmado por memória: classe, método, função, tabela, campo, parâmetro e
 ponto de entrada do Protheus são confirmados no código do repositório alvo ou nas
-fontes de verdade (MCP `advpl-tlpp-mcp-docs`, documentação oficial) antes de
+fontes de verdade (MCP `totvs-protheus-mcp`, documentação oficial) antes de
 entrar no documento.
 
 ### 2. Estrutura do `support-request.md`
@@ -205,6 +205,24 @@ amigável, com saudação e fechamento amigáveis, sem assinatura pessoal}
 ```
 
 O parecer **cita as fontes efetivamente usadas** na análise.
+
+### Higiene de redação (parecer e sugestão de resposta)
+
+Escreva para ser entendido na primeira leitura, eliminando vícios típicos de texto
+gerado por IA:
+
+- **Sem gerúndios finais vazios** que não acrescentam fato (*"garantindo o correto
+  funcionamento"*, *"assegurando maior precisão"*).
+- **Sem vocabulário artificial de IA:** evite *ademais, crucial, fundamental,
+  aprimorar, evidenciar, panorama, ressaltar, vale destacar*. Prefira verbos e
+  palavras simples (*usar* em vez de *utilizar*, *é* em vez de *configura-se como*).
+- **Voz ativa e uma ideia por frase:** diga quem faz o quê (rotina, função,
+  parâmetro ou validação exata). Coloque a condição antes da consequência.
+- **No `Parecer técnico`:** mantenha tom seco, direto e ancorado em fatos do código
+  ou da documentação, sem rodeios nem elogios.
+- **Na `Sugestão de resposta`:** mantenha a naturalidade humana — sem frases de
+  chatbot (*"Espero que isso ajude!"*) e sem repetir o mesmo rótulo em negrito no
+  início de cada parágrafo.
 
 A seção final chama-se exatamente **"Sugestão de resposta"** e traz o corpo da
 mensagem pronto para copiar:

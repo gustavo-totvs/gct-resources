@@ -23,7 +23,7 @@ metadata:
   domain: Protheus
   maintainer: Engenharia Protheus - Gestão de Contratos / Gestão de Receitas
   author: guilherme.sordi@totvs.com.br
-  version: 1.2.0
+  version: 1.3.0
   category: Maintenance / Spec-Driven Development
   depends-on: advpl-tlpp-sdd, advpl-tlpp-root-cause-analysis, kanoah-advpr-generator, tdn-technical-doc-writer, gct-tests, gct-pr-text
 ---
@@ -61,7 +61,7 @@ valem para os dois fluxos.
 | 2 — Refinamento técnico | MARIO | `bug-spec.md`, `rca.md`, `test-case.md`, `kanoah/{routine}/{CTxxx}.md` | `advpl-tlpp-sdd` (Specify + Design), `gct-tests` | gate humano |
 | 3 — Codificação | MARIO | `tasks.md`, fonte alterado, script AdvPR, `technical-doc.md`, `pr-text.md`, `side-findings.md` | `advpl-tlpp-sdd` (Tasks + Execute), `gct-tests`, `tdn-technical-doc-writer`, `gct-pr-text` | gate humano |
 | 4 — Validação | humano | — | — | — |
-| 5 — Code review | MARIO, sob demanda | resultado no chat | `code-review` | — |
+| 5 — Code review | MARIO, sob demanda | resultado no chat (revisão adversarial + raio de impacto) | `code-review` | — |
 | 6 — Teste de aceitação | humano (CI/CD gera o `.ptm`) | — | — | — |
 
 Detalhamento de cada fase executável do fluxo de manutenção:
@@ -69,8 +69,9 @@ Detalhamento de cada fase executável do fluxo de manutenção:
 - [phase-1-business-refinement.md](references/phase-1-business-refinement.md)
 - [phase-2-technical-refinement.md](references/phase-2-technical-refinement.md)
 - [phase-3-coding.md](references/phase-3-coding.md)
+- [phase-5-code-review.md](references/phase-5-code-review.md)
 
-Carregue a reference da fase que vai executar. Não carregue as três de uma vez.
+Carregue a reference da fase que vai executar. Não carregue todas de uma vez.
 O fluxo de apoio tem reference própria: [flow-support.md](references/flow-support.md).
 
 ---
@@ -97,7 +98,7 @@ no `mario.status.md`.
 
 O item 3 (skills bloqueantes) depende do fluxo selecionado aqui.
 
-### 2. MCP `advpl-tlpp-mcp-docs`
+### 2. MCP `totvs-protheus-mcp`
 
 Faça uma chamada real e barata para provar que o MCP responde — por exemplo
 `language-system-docs-search` com `limit: 1`. Presença de tool na lista não é
@@ -105,7 +106,7 @@ prova; a chamada é.
 
 Se a tool não existir ou a chamada falhar, **não interrompa**. Informe:
 
-> O MCP `advpl-tlpp-mcp-docs` não está respondendo. Sem ele eu perco o acesso à
+> O MCP `totvs-protheus-mcp` não está respondendo. Sem ele eu perco o acesso à
 > documentação oficial, ao dicionário de dados e à busca semântica no código do
 > Protheus, então a análise fica mais fraca e mais dependente de inferência.
 > Quer continuar mesmo assim?
@@ -375,7 +376,7 @@ Fora do escopo executável. No gate da fase 3, diga ao usuário o que ele precis
 validar antes de seguir com o PR:
 
 - o `business-refinement.md` descreve o defeito que o cliente relatou;
-- a causa raiz do `rca.md` se sustenta no fonte apontado;
+- a causa raiz e o raio de impacto (fato central de segurança) do `rca.md` se sustentam no fonte apontado;
 - a alteração é mínima e não carrega mudança oportunista;
 - o fonte compila (o MARIO não compilou) e o cenário do `test-case.md` passa;
 - `technical-doc.md` está pronto para publicação no TDN;
@@ -386,9 +387,7 @@ Commit, push, abertura do PR e publicação da DT são desta fase, e são do hum
 
 ## Fase 5 — Code review (sob demanda)
 
-Quando o usuário pedir o code review, delegue à skill `code-review` e entregue o
-resultado **no chat**. Não publique comentário em PR, não crie arquivo de review e
-não altere código para atender ao próprio review sem pedido explícito.
+Quando o usuário pedir o code review, carregue [phase-5-code-review.md](references/phase-5-code-review.md): enquadre a intenção da mudança, conduza revisão adversarial (*"quebre esta correção"*) combinada à skill `code-review` (quando instalada), valide o raio de impacto além do diff e entregue apenas descobertas comprovadas por `arquivo:função:linha` e caminho de execução concreto, **no chat**. Não publique comentário em PR, não crie arquivo de review e não altere código para atender ao próprio review sem pedido explícito.
 
 ## Fase 6 — Teste de aceitação (humana)
 
@@ -425,7 +424,7 @@ Duas obrigações que a proibição de compilar não dispensa:
 
 Sobre conteúdo técnico: nenhuma classe, método, função, tabela, campo, parâmetro
 ou ponto de entrada do Protheus é afirmado por memória. Confirme no código do
-repositório alvo ou nas fontes de verdade (MCP `advpl-tlpp-mcp-docs`, documentação
+repositório alvo ou nas fontes de verdade (MCP `totvs-protheus-mcp`, documentação
 oficial) antes de escrever a afirmação em qualquer artefato.
 
 ---

@@ -98,7 +98,8 @@ Fallback: se a copia falhar, use os caminhos absolutos do workspace principal:
 
 RESTRICOES ABSOLUTAS:
 - Modo autonomo total: NUNCA pergunte, NUNCA aguarde aprovacao. Gates de aprovacao
-  das skills viram premissas registradas na secao "Premissas e lacunas" do documento.
+  das skills viram premissas registradas na secao "Premissas e lacunas" e pontos de
+  decisao registrados na secao "Trilha de decisoes e evidencias" do documento.
 - Produza exatamente: .specs/fixes/{ISSUE_CODE}/bug-spec.md e .specs/fixes/{ISSUE_CODE}/rca.md
   (ou .specs/features/{ISSUE_CODE}/spec.md se a issue nao for Bug).
 - NUNCA crie tasks.md, TASK.md, SUMMARY.md, design.md nem nada em .specs/quick/.
@@ -134,6 +135,7 @@ Enquanto os sub-agentes rodam, não produza relatórios parciais. Um progresso c
 **DTEXPRO-6805** — [resumo de 1 linha da causa raiz provada]
 - Causa raiz: `arquivo:funcao:linha` — [evidência resumida]
 - Premissas registradas: [N] (ver seção "Premissas e lacunas" do rca.md)
+- Atenção na revisão: [nenhum alerta | pontos da trilha de decisões com evidência indireta ou conflito de escopo]
 - Commit: `<sha curto>`
 
 **DTEXPRO-6866** — ...

@@ -47,8 +47,8 @@ merge, publicação da documentação no TDN e o teste de aceitação sobre o pa
 `.ptm` gerado pelas esteiras de CI/CD. O MARIO descreve o que precisa ser
 validado; não executa nenhuma dessas ações.
 
-A fase 5 acontece quando o usuário pedir o code review, e o resultado é entregue no
-chat.
+A fase 5 acontece quando o usuário pedir o code review: conduz revisão adversarial
+e análise de raio de impacto sobre o diff real, e entrega o resultado no chat.
 
 ## Como o MARIO trabalha
 
@@ -56,15 +56,16 @@ chat.
   artefatos e pendências, encerra o turno e aguarda aprovação explícita. Silêncio
   não é aprovação, e a fase seguinte nunca começa no mesmo turno.
 - **Um lugar só para os artefatos.** Tudo em `.specs/mario/{ISSUE}/`, com a chave
-  do JIRA em maiúsculas. Único artefato fora de lá: o script AdvPR, em
-  `tests/Scripts AdvPR/Cases/`.
-- **Estado por escrito.** `mario.status.md` registra fase, aprovações, decisões e
-  pendências, e é lido na retomada em outra sessão.
-- **Branch própria.** `mario/{ISSUE}`. Se a branch atual for outra, o MARIO
-  pergunta antes de criar, e árvore suja impede a criação — sem stash, sem
-  descarte, sem commit.
-- **Delegação declarada.** O trabalho pesado vai para as skills especializadas,
-  sempre com o caminho de destino explícito, sobrepondo os defaults delas.
+  do JIRA em maiúsculas. Único artefato fora de lá (só no fluxo de manutenção): o
+  script AdvPR, em `tests/Scripts AdvPR/Cases/`.
+- **Estado por escrito.** `mario.status.md` registra fluxo, fase, aprovações,
+  decisões e pendências, e é lido na retomada em outra sessão.
+- **Branch própria.** `mario/{ISSUE}` no fluxo de manutenção. Se a branch atual for
+  outra, o MARIO pergunta antes de criar, e árvore suja impede a criação — sem
+  stash, sem descarte, sem commit. O fluxo de apoio não cria branch por padrão.
+- **Delegação declarada.** No fluxo de manutenção, o trabalho pesado vai para as
+  skills especializadas, sempre com o caminho de destino explícito, sobrepondo os
+  defaults delas.
 - **Nada por memória.** Classe, método, tabela, campo, parâmetro e ponto de
   entrada do Protheus são confirmados no código do repositório alvo ou nas fontes
   de verdade antes de entrar em qualquer documento.
@@ -77,7 +78,7 @@ de criar artefato: `advpl-tlpp-sdd`, `advpl-tlpp-root-cause-analysis`,
 `kanoah-advpr-generator`. No fluxo de apoio, nenhuma dessas é bloqueante — ele não
 delega para elas.
 
-O MCP `advpl-tlpp-mcp-docs` não é bloqueante em nenhum fluxo: indisponível, o
+O MCP `totvs-protheus-mcp` não é bloqueante em nenhum fluxo: indisponível, o
 MARIO avisa o impacto na qualidade da análise, pergunta se deve continuar e
 registra a decisão.
 

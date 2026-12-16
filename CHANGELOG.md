@@ -8,8 +8,72 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ## [Não publicado]
 
+### Modificado
+
+- `AGENTS.md`: enxugada prosa redundante de raiz, corrigido o caminho legado
+  `skills/*/SKILL.md` para `ai-resources/skills/*/SKILL.md`, adicionada a seção de
+  validação automatizada com a tabela de regras impostas por `Validate-Repository.ps1`
+  e incluída a obrigatoriedade de atualizar `docs/fluxo-processo-gct.excalidraw` em
+  toda modificação do projeto.
+- `README.md`: adicionada seção `Validação do repositório` com o comando do validador.
+- Skill `mario` (1.3.0) e agente `MARIO Agent` (`mario.agent.md` e `mario.json`): a fase 2
+  passa a exigir análise explícita de raio de impacto no `rca.md` (fato central de
+  segurança com grau de certeza estática e checagem de acoplamentos Protheus além de
+  busca textual); a fase 5 ganha protocolo próprio de revisão adversarial e validação de
+  raio de impacto; e o fluxo de apoio passa a aplicar diretrizes de higiene textual
+  contra vícios de IA no parecer técnico e na sugestão de resposta.
+- Skill `advpl-tlpp-performance-analysis` (1.2.0): incorporado checklist de validação
+  empírica de medições (limitador físico nomeado, teto de ganho pela Lei de Amdahl,
+  paridade de aquecimento de cache do SGBD, confirmação de linhas emitidas sem erro e
+  veredito explícito de medição inconclusiva) no pipeline, em `prerequisites.md` e em
+  `perf-analysis-template.md`.
+- Skill `gct-pr-text` (1.2.0): ampliadas as diretrizes de redação técnica e higiene
+  textual contra vícios de IA (voz ativa com sujeito técnico explícito, uma ideia por
+  frase, condição antes do efeito e eliminação de gerúndios finais vazios e vocabulário
+  artificial) no corpo do PR e no bloco de check-in do TFS.
+- Skill `gct-sdd` (1.1.0): adicionada a seção `Trilha de decisões e evidências` ao
+  `rca.md` (e `spec.md`), com auditoria bloqueante dos ponteiros `arquivo:linha` antes
+  do commit e destaque de pontos de atenção para revisão humana no relatório consolidado.
+- Referências de MCP atualizadas nas skills `mario`, `gct-sdd`, `gct-tests`, `gct-pr-text` e
+  `advpl-tlpp-performance-analysis`, nos agentes `mario` e no `AGENTS.md`: o servidor
+  `advpl-tlpp-mcp-docs` passa a ser `totvs-protheus-mcp` (`get-jira-issue` é do
+  `totvs-produtos-solucoes-cross-mcp`), `code-search` virou `source-code-search` e
+  `get-code-chunks` virou `get-source-symbol`/`get-source-file`.
+- `gct-tests`: campos do `get-jira-issue` corrigidos para `issue_type` e `comments`.
+- `gct-sdd`: documentados os parâmetros `include_*` do `get-jira-issue` e o download de anexos.
+
 ### Adicionado
 
+- Skill `gct-qa-test-guide` (1.0.0) — recomenda roteiros práticos de testes para o
+  Q.A. (desenvolvimento, validação e T.A.) a partir da análise do MARIO
+  (`.specs/mario/{ISSUE}/` ou JIRA + diff), consultando o SQL Server local (somente
+  leitura) para identificar massa de dados reaproveitável e detalhando itens
+  essenciais, variações de borda, raio de impacto, caminho completo no menu
+  (`.xnu`/TDN), preenchimento de campos e resultado esperado, com template em
+  `references/qa-guide-template.md`. `README.md` atualizado.
+- Script `scripts/Validate-Repository.ps1` — validador determinístico do repositório e
+  sincronizador de agentes (`-SyncAgents`), impondo mecanicamente frontmatters e SemVer
+  das skills, gatilhos `Use quando...`, ausência de arquivos órfãos em `references/` e
+  `scripts/`, paridade `<nome>.agent.md` ↔ `<nome>.json`, proibição de `allowedTools` no
+  Kiro, integridade de links Markdown, bloqueio de servidores/tools MCP depreciados e
+  sincronia com `README.md` e `CHANGELOG.md`.
+- Skill `advpl-tlpp-how-why` (1.0.0) — investigação somente leitura de código AdvPL/TLPP
+  em três modos: funcionamento em runtime e decisão de camadas (`COMO`, com
+  `references/runtime-exploration.md`), arqueologia histórica cruzando `git log -L/-S`,
+  `git blame`, issues/changesets do JIRA e TDN com separação entre fato registrado,
+  inferência e ausência de registro (`POR QUÊ`, com
+  `references/historical-archaeology.md`), e explicação didática progressiva combinando os
+  dois (`COMPLETO`). `README.md` atualizado.
+- Skill `advpl-tlpp-blast-radius` (1.0.0) — análise avulsa de raio de impacto e revisão
+  adversarial em AdvPL/TLPP (pré-alteração sobre símbolo/provider ou pós-alteração sobre
+  diff/branch), com escada de certeza estática, catálogo de acoplamentos invisíveis ao
+  `grep` no Protheus (`references/protheus-hidden-couplings.md`) e protocolo de
+  interrogatório adversarial com filtro de sobrevivência em `arquivo:função:linha`
+  (`references/adversarial-review.md`). `README.md` atualizado.
+- Reference `ai-resources/skills/mario/references/phase-5-code-review.md` na skill
+  `mario`, detalhando o protocolo da fase 5 (enquadramento de intenção, revisão
+  adversarial com filtro de evidência em `arquivo:função:linha` e validação do raio de
+  impacto). `README.md` atualizado com o novo arquivo na árvore de estrutura.
 - `CHANGELOG.md` na raiz do repositório, para registrar o histórico de mudanças.
 - `AGENTS.md` com as instruções de agente deste repositório: escopo (repositório de
   skills, sem código de produto), idioma, estrutura, convenções de autoria de skills,
@@ -81,6 +145,12 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ### Corrigido
 
+- Paridade entre `ai-resources/agents/mario.agent.md` e `ai-resources/agents/mario.json`:
+  restauradas no `.agent.md` as especificações de escopo por fluxo que estavam presentes
+  apenas no `.json` desde a introdução do fluxo de apoio, regenerando o `.json` a partir
+  de uma fonte única de verdade.
+- Skill `gct-pr-text` (1.2.1): alinhadas a linha `Não faz` da tabela de escopo e o item
+  final do checklist com a regra de gravação sob pedido explícito do usuário.
 - Agente MARIO Agent (`mario.agent.md` e `mario.json`) não enxergava as ferramentas
   do MCP `advpl-tlpp-mcp-docs`, embora o servidor funcione no agente default. Como
   agente customizado, ele não herda os servidores do `mcp.json` sem declaração

@@ -16,11 +16,13 @@ Você processa **uma** issue do JIRA, do início ao fim, sem interação humana.
 
 ## Passo 1 — Buscar a issue no JIRA
 
-Chame `get-jira-issue` com **apenas** `issue_key`. Esse MCP não aceita `fields` nem `expand`; qualquer parâmetro extra falha.
+Chame `get-jira-issue` (MCP `totvs-produtos-solucoes-cross-mcp`) com `issue_key`. Esse MCP não aceita `fields` nem `expand`; os enriquecimentos são opcionais e controlados por `include_testcases`, `include_subtask_details`, `include_changesets` e `include_zendesk_attachments`. Qualquer outro parâmetro falha.
 
 ```
 get-jira-issue(issue_key = "{ISSUE_CODE}")
 ```
+
+Se a issue tiver anexos (`attachments`) ou anexos do ticket Zendesk (`zendesk_ticket.attachments`), baixe-os com `download-jira-issue-attachment`; para anexos de caso de teste Kanoah, use `download-zephyr-kanoah-testcase-attachment`.
 
 Extraia e guarde: `summary`, `description`, `issuetype`, `status`, `priority`, `components`, `labels`, comentários relevantes.
 
@@ -108,7 +110,7 @@ Adicione ao final do documento:
 
 Nunca deixe placeholder entre colchetes no documento final: ou preencha com informação real, ou registre a lacuna na tabela de premissas e escreva "Não informado na issue" no campo.
 
-**Feature track:** grave `{WORKTREE_PATH}\.specs\features\{ISSUE_CODE}\spec.md` seguindo `advpl-tlpp-sdd\references\specify.md`, com as mesmas seções de rastreabilidade JIRA e premissas, e pule o passo 4.
+**Feature track:** grave `{WORKTREE_PATH}\.specs\features\{ISSUE_CODE}\spec.md` seguindo `advpl-tlpp-sdd\references\specify.md`, com as mesmas seções de rastreabilidade JIRA, premissas e a `Trilha de decisões e evidências` descrita no passo 4, e pule o passo 4.
 
 ## Passo 4 — Design: gerar a RCA
 
@@ -121,10 +123,30 @@ Grave em: `{WORKTREE_PATH}\.specs\fixes\{ISSUE_CODE}\rca.md`
 Pontos de atenção:
 
 - **Investigue o código real da worktree**, não o do diretório principal. Ao usar ferramentas de leitura e busca, aponte para `WORKTREE_PATH`.
-- **LSP primeiro, MCP depois.** Navegue definições e referências no código; valide semântica de API e dicionário nos MCPs (`language-system-docs-search`, `product-docs-search`, `code-search`, `execute-sql`). Nunca conclua por memória.
+- **LSP primeiro, MCP depois.** Navegue definições e referências no código; valide semântica de API e dicionário nos MCPs (`language-system-docs-search`, `product-docs-search`, `source-code-search`, `execute-sql`). Nunca conclua por memória.
 - **A causa raiz precisa de evidência.** Arquivo + função + branch + linha, mais o que prova. Se após investigação honesta a causa não puder ser provada, escreva isso explicitamente no `rca.md`: hipóteses levantadas, o que foi descartado e com qual evidência, e o que falta para provar. Um RCA inconcluso e honesto é entregável; um RCA com causa inventada não é.
 - **A correção é proposta, não aplicada.** Snippet no documento, zero edição no fonte.
 - Se a causa raiz cair fora do escopo declarado na bug spec, não renegocie com o usuário: registre o conflito na seção `Premissas e lacunas` do `rca.md` e siga.
+
+### Trilha de decisões e evidências (obrigatória no final do `rca.md`)
+
+Como a execução é 100% autônoma, um humano revisará o resultado depois. Inclua ao final do `rca.md` (sem criar arquivo extra fora do contrato) uma tabela **somente-adição** registrando cada bifurcação real da investigação — escolha de trilha, hipóteses levantadas e descartadas, premissas assumidas para vencer falta de dados e a prova final da causa raiz:
+
+```markdown
+## Trilha de decisões e evidências
+
+| Etapa | Decisão ou hipótese | Motivo | Evidência (ponteiro) | Desfecho |
+| --- | --- | --- | --- | --- |
+| Intake | Classificada no bug track apesar de issuetype Task | Descrição relata cálculo incorreto na revisão | JIRA `{ISSUE_CODE}` (`description`, `comments[2]`) | Mantida no bug track |
+| Hipótese 1 | Desposicionamento da `CND` após chamada a ` MaFisEnd` | `CND` era lida logo após rotina fiscal | `src/CNTA300.PRW:CN300Proc:412` | Descartada (`GetArea`/`RestArea` preservam `CND` na linha 405) |
+| Causa raiz | Estorno executado mesmo sem registro anterior (`nRecCndAnt == 0`) | Condição não filtrava medição criada na própria revisão | `src/CNTA300R.PRW:CNA300RvMd:884` | Confirmada |
+```
+
+Regras da trilha:
+
+- **Evidência é ponteiro, não parágrafo:** cite `caminho/arquivo:função:linha`, chave/campo do JIRA ou ferramenta MCP consultada.
+- **Preserve hipóteses descartadas:** se você investigou um caminho e viu que não era a causa, mantenha a linha com o motivo do descarte — isso poupa o revisor humano de investigar o mesmo beco sem saída.
+- **Linguagem direta (sem cacoetes de IA):** uma linha curta por célula, sem gerúndios vazios nem jargão abstrato.
 
 **Pare aqui.** Não gere `tasks.md`, não planeje execução, não implemente.
 
@@ -146,6 +168,7 @@ Checklist bloqueante:
 - [ ] Nenhum `.prw/.prx/.prg/.tlpp/.ch/.aph` no diff. **Se aparecer, reverta**: `git -C "{WORKTREE_PATH}" checkout -- <arquivo>` e reporte a violação.
 - [ ] Nenhum `tasks.md` foi criado.
 - [ ] Nenhum placeholder entre colchetes sobrou nos documentos.
+- [ ] **Auditoria da trilha de evidências:** a seção `Trilha de decisões e evidências` está presente e todo ponteiro `arquivo:linha` citado no `rca.md` (ou `spec.md`) foi conferido contra os arquivos reais em `WORKTREE_PATH` (nenhuma linha ou função citada de memória sem verificação).
 
 Se o checklist falhar e não for corrigível, não commite: reporte `Failed`.
 
@@ -211,6 +234,7 @@ Retorne exatamente neste formato. É o que o orquestrador consome.
   - `.specs/fixes/{ISSUE_CODE}/rca.md` ({N} bytes)
 - **Causa raiz:** `{arquivo}:{funcao}:{linha}` — uma linha | Nao provada: o que falta
 - **Premissas registradas:** {N}
+- **Pontos de atencao na trilha:** nenhum alerta | {decisoes com evidencia indireta, conflito de escopo ou hipoteses em aberto que o revisor deve olhar primeiro}
 - **Worktree:** removida | remanescente em `{path}` (limpar com: `git worktree remove "{path}" --force`)
 - **Fontes alterados:** nenhum
 - **Problemas:** nenhum | descricao
