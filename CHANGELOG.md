@@ -44,6 +44,10 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ### Adicionado
 
+- Skill `advpl-tlpp-deslop` (1.0.0) — remove code slop gerado por IA e comentários
+  redundantes no diff da branch em AdvPL/TLPP, preservando comportamento, `Protheus.doc`,
+  `GetArea`/`RestArea` e encoding CP-1252 (`references/advpl-slop-catalog.md`).
+  `README.md` e `docs/fluxo-processo-gct.excalidraw` atualizados.
 - Skill `gct-qa-test-guide` (1.0.0) — recomenda roteiros práticos de testes para o
   Q.A. (desenvolvimento, validação e T.A.) a partir da análise do MARIO
   (`.specs/mario/{ISSUE}/` ou JIRA + diff), consultando o SQL Server local (somente
