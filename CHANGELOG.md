@@ -44,6 +44,9 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ### Adicionado
 
+- Skill `gct-pr-comments` (1.0.0) — coleta, cruza com o código-fonte e prioriza os
+  comentários de revisão do Pull Request ativo, alinhando-os ao escopo da issue e às
+  convenções Protheus. `README.md` e `docs/fluxo-processo-gct.excalidraw` atualizados.
 - Skill `gct-qa-test-guide` (1.0.0) — recomenda roteiros práticos de testes para o
   Q.A. (desenvolvimento, validação e T.A.) a partir da análise do MARIO
   (`.specs/mario/{ISSUE}/` ou JIRA + diff), consultando o SQL Server local (somente
