@@ -44,6 +44,9 @@ As datas das versões publicadas usam o formato mensal `YYYY-MM`.
 
 ### Adicionado
 
+- Skill `gct-repo-audit` (1.0.0) — audita prontidão para agentes Kiro, confiabilidade
+  factual e higiene de contexto em `AGENTS.md`, `.kiro/steering/` e skills, propondo
+  automação e poda segura. `README.md` e `docs/fluxo-processo-gct.excalidraw` atualizados.
 - Skill `gct-qa-test-guide` (1.0.0) — recomenda roteiros práticos de testes para o
   Q.A. (desenvolvimento, validação e T.A.) a partir da análise do MARIO
   (`.specs/mario/{ISSUE}/` ou JIRA + diff), consultando o SQL Server local (somente
