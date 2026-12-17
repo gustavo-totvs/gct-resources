@@ -40,7 +40,9 @@ empresa, sem siglas do Protheus.]
 1. **[Módulo / Etapa 1]:** [o que o usuário faz e o que representa no negócio]
 2. **[Módulo / Etapa 2]:** [qual documento é gerado/vinculado]
 3. **[Resultado nos saldos]:**
-   - **Contrato / Receita:** [ex.: recompõe ou consome saldo da medição/planilha]
+   - **Compras Públicas / Licitação (`SIGAGCP`, quando aplicável):** [ex.: altera status do edital/ata, consome saldo licitado ou gera pedido/contrato]
+   - **Compras (`SIGACOM`, quando aplicável):** [ex.: libera/consome saldo do pedido de compra, registra devolução ou atualiza alçada de aprovação]
+   - **Contrato / Receita (`SIGAGCT`):** [ex.: recompõe ou consome saldo da medição/planilha]
    - **Financeiro:** [ex.: gera crédito/abatimento ou estorna título]
    - **Estoque / Fiscal:** [ex.: movimenta entrada/saída conforme configuração do TES (Tipo de Entrada e Saída — regra que define impostos, estoque e financeiro da nota)]
 

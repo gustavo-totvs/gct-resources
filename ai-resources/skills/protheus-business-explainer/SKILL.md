@@ -2,19 +2,22 @@
 name: protheus-business-explainer
 description: >-
   Explica em palavras simples, com exemplo concreto do mundo real e forte
-  embasamento oficial, o significado funcional, contábil, fiscal ou operacional
-  de regras de negócio e fluxos do TOTVS Protheus (especialmente Gestão de
-  Contratos, Gestão de Receitas e suas integrações com Compras, Faturamento,
-  Financeiro, Estoque e Fiscal). Consulta obrigatoriamente a documentação
-  funcional do produto (`product-docs-search`), base legal/tributária
-  (`legislation-docs-search`), dicionário/parâmetros e código-fonte via MCP
-  `totvs-protheus-mcp`, separando fato documentado de inferência. Somente
-  leitura: nunca altera código, nunca compila e nunca grava arquivos salvo
-  pedido explícito. Use quando o usuário disser: me explica essa regra de
-  negócio, para que serve esse fluxo no Protheus, por que esse processo existe,
-  o que significa nota de devolução no contrato, explica em palavras simples
-  essa regra do ERP, qual o objetivo funcional dessa rotina, isso é regra de
-  negócio ou fiscal, protheus-business-explainer.
+  embasamento oficial, o significado funcional, contábil, fiscal, legal ou
+  operacional de regras de negócio e fluxos do TOTVS Protheus — com foco
+  especial em Gestão de Contratos (`SIGAGCT`), Gestão de Receitas, Compras
+  (`SIGACOM`) e Gestão de Compras Públicas (`SIGAGCP`), além de suas integrações
+  com Faturamento, Financeiro, Estoque e Fiscal. Consulta obrigatoriamente a
+  documentação funcional do produto (`product-docs-search`), base
+  legal/tributária e de licitações (`legislation-docs-search`),
+  dicionário/parâmetros e código-fonte via MCP `totvs-protheus-mcp`, separando
+  fato documentado de inferência. Somente leitura: nunca altera código, nunca
+  compila e nunca grava arquivos salvo pedido explícito. Use quando o usuário
+  disser: me explica essa regra de negócio, para que serve esse fluxo no
+  Protheus, por que esse processo existe, o que significa nota de devolução no
+  contrato, como funciona esse fluxo no compras, regra de negócio de compras
+  públicas, licitação no protheus, explica em palavras simples essa regra do
+  ERP, qual o objetivo funcional dessa rotina, isso é regra de negócio ou
+  fiscal, protheus-business-explainer.
 license: MIT
 metadata:
   domain: Protheus
@@ -65,12 +68,22 @@ documentos do Protheus?"**.
 
 ### Passo 1 — Enquadrar a dúvida funcional
 
-Identifique sobre qual processo ou conceito recai a dúvida (ex.: *nota de
-devolução vinculada a medição de contrato*, *retenção de caução*, *TES com
-movimentação financeira/estoque*, *cronograma físico vs. financeiro*, *revisão
-de contrato*). Se o usuário informou uma issue do JIRA, leia-a primeiro com
-`get-jira-issue` (MCP `totvs-produtos-solucoes-cross-mcp`) para capturar o
-cenário concreto do cliente.
+Identifique sobre qual processo ou conceito recai a dúvida e em qual domínio
+ele se encaixa — por exemplo:
+
+- **Gestão de Contratos (`SIGAGCT`) e Gestão de Receitas:** medição, revisão,
+  caução/retenção, cronograma físico vs. financeiro, nota de devolução vinculada
+  à medição.
+- **Compras (`SIGACOM`):** solicitação de compra, cotação, pedido de compra,
+  controle de alçadas/aprovação, documento de entrada, nota de devolução ou
+  complementar e devolução de compras.
+- **Gestão de Compras Públicas (`SIGAGCP`):** processo licitatório, edital,
+  modalidades de licitação, ata de registro de preços, homologação, empenho e
+  integração com pedidos de compra (`SIGACOM`) e contratos (`SIGAGCT`).
+
+Se o usuário informou uma issue do JIRA, leia-a primeiro com `get-jira-issue`
+(MCP `totvs-produtos-solucoes-cross-mcp`) para capturar o cenário concreto do
+cliente.
 
 ### Passo 2 — Coletar embasamento nas fontes de verdade (obrigatório)
 
@@ -82,8 +95,10 @@ natureza do tema:
    entre módulos.
 2. **Base fiscal, tributária ou legal (quando aplicável):** se o fluxo envolver
    documentos fiscais (devolução, complemento, remessa, retenção de impostos,
-   estorno após faturamento), execute `legislation-docs-search` para fundamentar
-   **por que** a regra existe na legislação brasileira.
+   estorno após faturamento) ou normas de contratação pública/licitações no
+   `SIGAGCP`, execute `legislation-docs-search` para fundamentar **por que** a
+   regra existe na legislação brasileira (sem presumir artigos ou prazos de
+   memória).
 3. **Dicionário e parâmetros:** use `get-dictionary-table` e
    `program-parameters-search` apenas para confirmar nomes reais de tabelas,
    campos de status/saldo e parâmetros `MV_*` que alteram o comportamento.
@@ -110,8 +125,8 @@ respeitando estas diretrizes didáticas:
   ou de auditoria que impede um atalho ingênuo (por exemplo, por que não basta
   deletar uma nota fiscal emitida ou editar um saldo já faturado na mão).
 - **Mostre o efeito dominó entre módulos:** descreva em passos curtos o que
-  acontece nos bastidores do negócio (Estoque, Financeiro, Fiscal e saldo do
-  Contrato/Receita).
+  acontece nos bastidores do negócio (Licitação/GCP, Compras, Estoque,
+  Financeiro, Fiscal e saldo do Contrato/Receita).
 - **Aterrisse no Protheus só no bloco final:** conecte o conceito às rotinas,
   tabelas (com nome legível ao lado da sigla, ex.: `SF1` — Cabeçalho de NF de
   Entrada) e parâmetros `MV_*` confirmados no Passo 2, separando claramente
